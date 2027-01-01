@@ -474,6 +474,8 @@ def parse_filter_complex(
 
         # Extract leading [label] groups (input labels for this chain)
         leading_match = re.match(r"^(?P<inputs>(\[[^\[\]]+\])*)", filter_chain)
+        # The pattern also matches the empty string, so this never returns None.
+        assert leading_match is not None
         chain_input_labels = re.findall(
             r"\[([^\[\]]+)\]", leading_match.group("inputs") or ""
         )
@@ -481,6 +483,8 @@ def parse_filter_complex(
 
         # Extract trailing [label] groups (output labels for this chain)
         trailing_match = re.search(r"(?P<outputs>(\[[^\[\]]+\])*)$", rest)
+        # Same as above: an empty suffix always matches.
+        assert trailing_match is not None
         chain_output_labels = re.findall(
             r"\[([^\[\]]+)\]", trailing_match.group("outputs") or ""
         )
